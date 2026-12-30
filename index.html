@@ -127,6 +127,7 @@ dialog img{width:auto;max-height:60vh;margin:0 auto 12px;object-fit:contain}
   .b figure{width:calc(var(--u)*142)}          /* 直式遊戲書 */
   .b figure:last-child{width:calc(var(--u)*255)} /* Karma Man */
   .toy{width:calc(var(--u)*176)}
+  br.m{display:none}
   footer{position:fixed;left:calc(var(--u)*75);right:20px;bottom:calc(var(--u)*75 + env(safe-area-inset-bottom,0px));
     box-shadow:0 calc(var(--u)*75) 0 #fff;font-size:calc(var(--fs) - 2px)}
 }
@@ -181,7 +182,7 @@ dialog img{width:auto;max-height:60vh;margin:0 auto 12px;object-fit:contain}
 </div>
 </main>
 <footer>© Uniautomata Studio. All rights reserved.</footer>
-<template id="about"><div class="txt"><p><b>Uniautomata工作室</b>的目標很明確：做出超讚的玩具和書。</p><p class="en"><b>Uniautomata</b> is an Earth-based <b>Studio</b> with a solid goal:<br>Making original toys and books so good that you can’t help yourself.</p><p>contact: <a href="mailto:uniautomata@gmail.com">uniautomata@gmail.com</a></p></div></template>
+<template id="about"><div class="txt"><p><b>Uniautomata工作室</b>的目標很明確：<br class="m">做出超讚的玩具和書。</p><p class="en"><b>Uniautomata</b> is an Earth-based <b>Studio</b> with a solid goal:<br class="w"> Making original toys and books so good that you can’t help yourself.</p><p>contact: <a href="mailto:uniautomata@gmail.com">uniautomata@gmail.com</a></p></div></template>
 <dialog tabindex="-1"><div id="c"></div></dialog>
 <script>
 // alt → [分類標籤, 書名前綴, 粗體書名, 書名後綴, 介紹各行, 末行備註（選填，固定獨立一行）]
