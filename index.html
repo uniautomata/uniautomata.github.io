@@ -18,16 +18,16 @@
 <title>Uniautomata Studio</title>
 <!-- SEO 與社群分享 -->
 <link rel="canonical" href="https://uniautomata.github.io/">
-<meta name="description" content="Uniautomata Studio 是台灣的獨立出版與玩具工作室，創作原創圖像小說、漫畫跟玩具。An original Toy &amp; Book Studio">
+<meta name="description" content="An original Toy &amp; Book Studio.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Uniautomata Studio">
 <meta property="og:title" content="Uniautomata Studio">
-<meta property="og:description" content="Uniautomata Studio 是台灣的獨立出版與玩具工作室，創作原創圖像小說、漫畫跟玩具。An original Toy &amp; Book Studio">
+<meta property="og:description" content="An original Toy &amp; Book Studio.">
 <meta property="og:url" content="https://uniautomata.github.io/">
 <meta property="og:locale" content="zh_TW">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Uniautomata Studio">
-<meta name="twitter:description" content="Uniautomata Studio 是台灣的獨立出版與玩具工作室，創作原創圖像小說、漫畫跟玩具。An original Toy &amp; Book Studio">
+<meta name="twitter:description" content="An original Toy &amp; Book Studio.">
 <!-- 結構化資料 -->
 <script type="application/ld+json">
 {
@@ -44,7 +44,7 @@
         "Uniautomata_Studio"
       ],
       "url": "https://uniautomata.github.io/",
-      "description": "Uniautomata Studio 是台灣的獨立出版與玩具工作室，創作原創圖像小說、漫畫跟玩具。An original Toy & Book Studio",
+      "description": "An original Toy & Book Studio.",
       "keywords": "獨立出版, 圖像小說, 玩具, 原創漫畫, 口袋玩具, STEM toy, Pocket Toy, Comic, Manga, Graphic Novel, Play Book",
       "inLanguage": [
         "zh-Hant",
@@ -65,7 +65,7 @@
         "Uniautomata_Studio"
       ],
       "url": "https://uniautomata.github.io/",
-      "description": "Uniautomata Studio 是台灣的獨立出版與玩具工作室，創作原創圖像小說、漫畫跟玩具。An original Toy & Book Studio",
+      "description": "An original Toy & Book Studio.",
       "keywords": "獨立出版, 圖像小說, 玩具, 原創漫畫, 口袋玩具, STEM toy, Pocket Toy, Comic, Manga, Graphic Novel, Play Book",
       "email": "uniautomata@gmail.com",
       "sameAs": [
@@ -135,7 +135,8 @@ dialog img{width:auto;max-height:60vh;margin:0 auto 12px;object-fit:contain}
 /* ── 手機版 ── */
 @media (max-width:760px){
   :root{--fs:14px;--dfs:11px;--c:calc((100vw - 50px) * .5)} /* --c：一欄寬 */
-  body{padding:24px 20px calc(24px + env(safe-area-inset-bottom,0px))}
+  /* 底部安全區已由 :root 保留，這裡只補不足 24px 的部分，避免重複留白 */
+  body{padding:24px 20px max(0px,calc(24px - env(safe-area-inset-bottom,0px)))}
   header{gap:12px;margin-bottom:75px}
   .logo{width:62.5px}
   .row{gap:8px}
