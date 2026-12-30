@@ -102,7 +102,9 @@ figure:focus-visible{outline:2px solid #000;outline-offset:2px}
 footer{line-height:1;background:#fff}
 
 /* ── 中央彈窗 ── */
-dialog{margin:auto;width:fit-content;max-width:min(680px,100vw - 40px);max-height:80vh;padding:18px 36px 11px;
+/* 位置由 JS 依「實際可見區域」設定 --cx/--cy/--vh（手機工具列收合時才能置中） */
+dialog{position:fixed;inset:auto;margin:0;left:var(--cx,50%);top:var(--cy,50%);transform:translate(-50%,-50%);
+  width:max-content;max-width:min(680px,100vw - 40px);max-height:calc(var(--vh,100vh) * .8);padding:18px 36px 11px;
   background:#fff;color:#000;border:2px solid #000;font:var(--dfs)/1.5 "CP Embed",monospace;text-align:center}
 dialog:focus{outline:none}
 dialog::backdrop{background:rgba(255,255,255,.8)}
@@ -180,9 +182,9 @@ dialog img{width:auto;max-height:60vh;margin:0 auto 12px;object-fit:contain}
 </main>
 <footer>© Uniautomata Studio. All rights reserved.</footer>
 <template id="about"><div class="txt"><p><b>Uniautomata工作室</b>的目標很明確：做出超讚的玩具和書。</p><p class="en"><b>Uniautomata</b> is an Earth-based <b>Studio</b> with a solid goal:<br>Making original toys and books so good that you can’t help yourself.</p><p>contact: <a href="mailto:uniautomata@gmail.com">uniautomata@gmail.com</a></p></div></template>
-<dialog><div id="c"></div></dialog>
+<dialog tabindex="-1"><div id="c"></div></dialog>
 <script>
-// alt → [分類標籤, 書名前綴, 粗體書名, 書名後綴, 介紹各行]
+// alt → [分類標籤, 書名前綴, 粗體書名, 書名後綴, 介紹各行, 末行備註（選填，固定獨立一行）]
 // 介紹的換行只在電腦版保留，手機版接成一段自動換行。
 const INFO={
 'On the Dark Side of the Moon':['圖像小說','','我們在月之暗面 / On The Dark Side Of The Moon','',
@@ -196,13 +198,13 @@ const INFO={
 'The Planet of the Penguins':['短篇漫畫','科幻推理漫畫：','決戰企球: Remake','',
   ['-8087年，神秘客小T帶著一隊太空人調查已荒廢的地球，在那裡，她們發現了...']],
 'Little T’s Escape from Taipei ’97':['短篇漫畫','反烏托邦漫畫：','臺北大逃亡 ’97','',
-  ['-1997年，台北城已被改造為一座大型監獄，','神秘客小T要在24小時內拯救墜機於此的美國總統...']],
+  ['-1997年，台北城已被改造為一座大型監獄，','神秘客小T要在24小時內拯救墜機於此的美國總統...'],'Coming Soon'],
 '邊緣人大陰謀論患者':['翻頁遊戲書','','邊緣人大陰謀論患者 / The Big Conspiracy','',
   ['-致敬旺文少年偵探小說的多重結局翻頁遊戲書。','本故事共有23種不同的結局。','你是一名從精神病院裡剛康復的病患，正準備重返社會，','面臨接連的謎團與未知的威脅逐漸逼近，你該如何抉擇？']],
 '劍勇・風箏・肉馬':['翻頁遊戲書','','劍勇·風箏·肉馬 / The Foot, The Kite and The Scout','',
   ['-從世紀帝國小兵視角展開的多重結局翻頁遊戲書。','本故事共有25種不同的結局。','你是一個剛出生在黑暗時代的村民，面對多方的升遷管道和職涯選擇，','還有環伺的戰亂跟異族文明，你該如何出人頭地？']],
 '重夢中':['翻頁遊戲書','','重夢中 / The Dream','',
-  ['-彷彿諾蘭全面啟動的多重結局翻頁遊戲書。','本故事共有17種不同的結局。','你正睡得不省人事，意識不知道在第幾層夢境中遊蕩著。','面對超現實的種種異象與暗喻，你該如何找到最終目的地？']],
+  ['-彷彿諾蘭全面啟動的多重結局翻頁遊戲書。','本故事共有17種不同的結局。','你正睡得不省人事，意識不知道在第幾層夢境中遊蕩著。','面對超現實的種種異象與暗喻，你該如何找到最終目的地？'],'Coming Soon'],
 'Karma Man':['找找看遊戲書','','Karma Man / 業力人','',
   ['-一本找找看類型的遊戲書，還有點漫畫跟其他東西。','一關關往下破的話，將有條完整的劇情線。','在舉國同歡的夜宴，神秘客Karma Man從王城出逃，','皇室當晚發出懸賞通緝令。請翻開此書，將他找出來。']],
 'the KANGARU':['STEM玩具','','The Kangaru','',
@@ -213,14 +215,25 @@ const INFO={
   ['-《小T歷險記》兇案現場之萬能麥斯型迷你場景組。','內附小T歷險記中英文漫畫連結。']]
 };
 const d=document.querySelector('dialog'),c=document.getElementById('c');
-function show(...nodes){c.replaceChildren(...nodes);d.showModal()}
+// 彈窗中心＝目前看得到的畫面中心
+const vv=window.visualViewport;
+function center(){
+  if(!vv)return;
+  d.style.setProperty('--cx',vv.offsetLeft+vv.width/2+'px');
+  d.style.setProperty('--cy',vv.offsetTop+vv.height/2+'px');
+  d.style.setProperty('--vh',vv.height+'px');
+}
+if(vv){vv.addEventListener('resize',center);vv.addEventListener('scroll',center)}
+addEventListener('scroll',center,{passive:true});
+// d.focus()：焦點留在方框本身，手機才不會自動框住 email 連結
+function show(...nodes){c.replaceChildren(...nodes);center();d.showModal();d.focus()}
 function open(fig){
   const i=fig.querySelector('img').cloneNode();
   i.style.width=i.dataset.w+'px';i.style.height='auto';
-  const [tag,pre,name,post,lines]=INFO[i.alt];
+  const [tag,pre,name,post,lines,note]=INFO[i.alt];
   const mobile=matchMedia('(max-width:760px)').matches;
   const text=document.createElement('div');text.className='story';
-  text.innerHTML=`&lt;${tag}&gt;\n${pre}<b>${name}</b>${post}\n${lines.join(mobile?'':'\n')}`;
+  text.innerHTML=`&lt;${tag}&gt;\n${pre}<b>${name}</b>${post}\n${lines.join(mobile?'':'\n')}${note?'\n'+note:''}`;
   show(i,text);
 }
 document.querySelectorAll('figure').forEach(f=>{
