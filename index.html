@@ -105,6 +105,9 @@ footer{line-height:1;background:#fff}
 /* ── 公告列（文字來自同一層的 message.txt；字型字級同彈窗；空白時仍保留一行高度） ── */
 #msg{font:400 var(--dfs)/1.2 "CP Embed",monospace;min-height:1.2em}
 
+/* Courier 每字寬 0.6em，減 0.06em ＝ 字距 90% */
+#msg .en-tight{letter-spacing:-.06em}
+
 /* ── 中央彈窗 ── */
 /* 位置由 JS 依「實際可見區域」設定 --cx/--cy/--vh（手機工具列收合時才能置中） */
 dialog{position:fixed;inset:auto;margin:0;left:var(--cx,50%);top:var(--cy,50%);transform:translate(-50%,-50%);
@@ -228,7 +231,11 @@ const INFO={
 // 公告列：只取 message.txt 第一行，當純文字顯示；檔案沒有或全是空白就留白
 fetch('message.txt?t='+Date.now(),{cache:'no-store'})
   .then(r=>r.ok?r.text():'')
-  .then(t=>{document.getElementById('msg').textContent=t.split(/\r?\n/)[0].trim()})
+  .then(t=>{ // 英文字母包進 span.en-tight 縮字距；中文、數字、標點維持原樣
+    const line=t.split(/\r?\n/)[0].trim();
+    document.getElementById('msg').replaceChildren(...line.split(/([A-Za-z]+)/).map((x,i)=>
+      i%2?Object.assign(document.createElement('span'),{className:'en-tight',textContent:x}):x));
+  })
   .catch(()=>{});
 const d=document.querySelector('dialog'),c=document.getElementById('c');
 // 彈窗中心＝目前看得到的畫面中心
