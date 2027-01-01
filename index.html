@@ -124,7 +124,8 @@ dialog img{width:auto;max-height:60vh;margin:0 auto 12px;object-fit:contain}
   body{padding:calc(var(--u)*75) 0 calc(var(--u)*75 + 30px) calc(var(--u)*75)}
   header{gap:calc(var(--u)*24);margin-bottom:calc(var(--u)*150)}
   .logo{width:calc(var(--u)*125)}
-  #msg{margin-bottom:calc(var(--u)*18);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* 扣掉字下方的行框空白，讓「看得到的距離」等於行距 */
+  #msg{margin-bottom:calc(var(--u)*18 - var(--dfs)*.3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .row{gap:calc(var(--u)*15)}
   .row.a,.row.b{margin-bottom:calc(var(--u)*18)}
   .row.c{margin-top:calc(var(--u)*150)}
@@ -144,7 +145,7 @@ dialog img{width:auto;max-height:60vh;margin:0 auto 12px;object-fit:contain}
   body{padding:24px 20px max(0px,calc(24px - env(safe-area-inset-bottom,0px)))}
   header{gap:12px;margin-bottom:75px}
   .logo{width:62.5px}
-  #msg{margin-bottom:8px;width:calc(var(--c)*2 + 8px);overflow-wrap:anywhere}
+  #msg{margin-bottom:calc(8px - var(--dfs)*.3);width:calc(var(--c)*2 + 8px);overflow-wrap:anywhere}
   .row{gap:8px}
   .row.a,.row.b{margin-bottom:8px}
   .a{flex-wrap:wrap;width:calc(var(--c)*2 + 8px)}
@@ -154,7 +155,7 @@ dialog img{width:auto;max-height:60vh;margin:0 auto 12px;object-fit:contain}
   .b figure:last-child{width:var(--c);margin-right:calc(100vw - 40px - var(--c))} /* Karma Man 獨占一行 */
   .row.c{margin-top:75px;width:calc(var(--c)*2 + 8px)}
   .toy{width:calc((var(--c)*2 - 8px)/3)}
-  footer{margin-top:auto;padding-top:48px;font-size:9px}
+  footer{margin-top:auto;padding-top:24px;font-size:9px;text-align:center}
   br.w{display:none}
 }
 </style>
